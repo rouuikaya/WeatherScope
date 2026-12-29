@@ -1,6 +1,6 @@
 let dataForecast;
 const API_KEY="";
-const CARTO_APIKEY ="";
+const CARTO_API_KEY = "cb1_4w9q_5_28e433c8dc7f33b86e568346";
 const ville =
     localStorage.getItem("villeActuelle") || "Angers";
 const url = `http://127.0.0.1:8000/weather?city=${encodeURIComponent(ville)}`;
