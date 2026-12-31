@@ -3732,17 +3732,29 @@ main{
 .about-feature-card {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 20px;
     min-height: 135px;
-    padding: 22px;
+    padding: 24px;
     box-sizing: border-box;
+
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.035);
+
     transition:
         background 0.2s ease,
         border-color 0.2s ease,
         transform 0.2s ease;
+}
+
+.about-feature-number {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8b9bb4;
+    letter-spacing: 1px;
+    padding-top: 4px;
+    flex-shrink: 0;
 }
 
 .about-feature-card:hover {
@@ -3842,35 +3854,20 @@ main{
    ===================================================== */
 
 .about-project-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 22px;
-    padding: 28px;
+    padding: 30px;
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.035);
 }
 
-.about-project-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-    background: rgba(59, 130, 246, 0.10);
-    color: #60a5fa;
-    font-size: 21px;
-}
-
 .about-project-card p {
     max-width: 900px;
     margin: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 14px;
-    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 15px;
+    line-height: 1.9;
 }
+
 
 
 /* =====================================================
@@ -4082,4 +4079,26 @@ main{
     width: 32px;
     height: 32px;
     object-fit: contain;
+}
+
+/* =================================
+   TYPOGRAPHIE — PAGE À PROPOS
+================================= */
+
+.about-page {
+    font-family: 'Inter', sans-serif;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4 {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.about-page p,
+.about-page li,
+.about-page a {
+    font-family: 'Inter', sans-serif;
 }

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherScope</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -124,127 +127,73 @@
 
         <div class="about-features-grid">
 
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/sun.png" alt="Météo actuelle">
-                </div>
-
-                <div>
-                    <h4>
-                        Météo actuelle
-                    </h4>
-
-                    <p>
-                        Consultez les conditions météorologiques
-                        en temps réel dans n’importe quelle ville.
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/predictive-chart.png" alt="feature-card">
-                </div>
-
-                <div>
-                    <h4>
-                        Prévisions
-                    </h4>
-
-                    <p>
-                        Découvrez les prévisions horaires
-                        et sur plusieurs jours.
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/weather-forecast.png" alt="forecast">
-                </div>
-
-                <div>
-                    <h4>
-                        Carte météo
-                    </h4>
-
-                    <p>
-                        Visualisez différentes données météorologiques
-                        sur une carte interactive.
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/star.png" alt="star">
-                </div>
-
-                <div>
-                    <h4>
-                        Favoris
-                    </h4>
-
-                    <p>
-                        Enregistrez vos villes préférées
-                        et retrouvez-les facilement.
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/alert.png" alt="alert">
-                </div>
-
-                <div>
-                    <h4>
-                        Alertes météo
-                    </h4>
-
-                    <p>
-                        Créez des alertes personnalisées
-                        et soyez informé lorsqu’une condition est atteinte.
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="about-feature-card">
-
-                <div class="about-feature-icon">
-                    <img src="images/weather/search.png" alt="search">
-                </div>
-
-                <div>
-                    <h4>
-                        Recherche de villes
-                    </h4>
-
-                    <p>
-                        Recherchez rapidement une ville
-                        dans le monde entier.
-                    </p>
-                </div>
-
-            </article>
-
+    <article class="about-feature-card">
+        <span class="about-feature-number">01</span>
+        <div>
+            <h4>Météo actuelle</h4>
+            <p>
+                Consultez les conditions météorologiques
+                en temps réel dans n’importe quelle ville.
+            </p>
         </div>
+    </article>
 
+    <article class="about-feature-card">
+        <span class="about-feature-number">02</span>
+        <div>
+            <h4>Prévisions</h4>
+            <p>
+                Découvrez les prévisions horaires
+                et météorologiques sur plusieurs jours.
+            </p>
+        </div>
+    </article>
+
+    <article class="about-feature-card">
+        <span class="about-feature-number">03</span>
+        <div>
+            <h4>Carte météo</h4>
+            <p>
+                Visualisez différentes données météorologiques
+                sur une carte interactive.
+            </p>
+        </div>
+    </article>
+
+    <article class="about-feature-card">
+        <span class="about-feature-number">04</span>
+        <div>
+            <h4>Favoris</h4>
+            <p>
+                Enregistrez vos villes préférées
+                et retrouvez-les facilement.
+            </p>
+        </div>
+    </article>
+
+    <article class="about-feature-card">
+        <span class="about-feature-number">05</span>
+        <div>
+            <h4>Alertes météo</h4>
+            <p>
+                Créez des alertes personnalisées
+                lorsqu’une condition météorologique est atteinte.
+            </p>
+        </div>
+    </article>
+
+    <article class="about-feature-card">
+        <span class="about-feature-number">06</span>
+        <div>
+            <h4>Recherche de villes</h4>
+            <p>
+                Recherchez rapidement une ville
+                dans le monde entier.
+            </p>
+        </div>
+    </article>
+
+</div>
     </section>
 
 
@@ -274,76 +223,33 @@
 
         <div class="about-technologies-grid">
 
-            <article class="about-technology-card">
+    <article class="about-technology-card">
+        <h4>Frontend</h4>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+    </article>
 
-                <div class="about-technology-icon">
-                    <img src="images/weather/web-page.png" alt="web page">
-                </div>
+    <article class="about-technology-card">
+        <h4>Backend</h4>
+        <ul>
+            <li>Python</li>
+            <li>FastAPI</li>
+        </ul>
+    </article>
 
-                <div>
+    <article class="about-technology-card">
+        <h4>Données et cartographie</h4>
+        <ul>
+            <li>OpenWeather API</li>
+            <li>Leaflet</li>
+            <li>OpenStreetMap</li>
+        </ul>
+    </article>
 
-                    <h4>
-                        Frontend
-                    </h4>
-
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                    </ul>
-
-                </div>
-
-            </article>
-
-
-            <article class="about-technology-card">
-
-                <div class="about-technology-icon">
-                    <img src="images/weather/map.png" alt="map">
-                </div>
-
-                <div>
-
-                    <h4>
-                        Données et cartographie
-                    </h4>
-
-                    <ul>
-                        <li>OpenWeather API</li>
-                        <li>Leaflet</li>
-                        <li>OpenStreetMap</li>
-                    </ul>
-
-                </div>
-
-            </article>
-
-
-            <article class="about-technology-card">
-
-                <div class="about-technology-icon">
-                    <img src="images/weather/code.png" alt="code">
-                </div>
-
-                <div>
-
-                    <h4>
-                        Backend (à venir)
-                    </h4>
-
-                    <ul>
-                        <li>Python</li>
-                        <li>FastAPI</li>
-                        <li>PostgreSQL</li>
-                        <li>Docker</li>
-                    </ul>
-
-                </div>
-
-            </article>
-
-        </div>
+</div>
 
     </section>
 
@@ -369,9 +275,7 @@
 
         <div class="about-project-card">
 
-            <div class="about-project-icon">
-                <img src="images/weather/star_start.png" alt="star">
-            </div>
+           
 
             <p>
                 WeatherScope est un projet de développement web
