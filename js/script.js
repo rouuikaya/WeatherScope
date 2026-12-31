@@ -1,5 +1,5 @@
 let dataForecast;
-const API_KEY="";
+
 
 const ville =
     localStorage.getItem("villeActuelle") || "Angers";
@@ -345,7 +345,7 @@ function initialiserCarteAccueil(data) {
 ).addTo(accueilMap);
 
         L.tileLayer(
-            `https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+            "https://weatherscope-yl81.onrender.com/weather-map/temp_new/{z}/{x}/{y}.png",
             {
                 opacity: 1
             }
@@ -2373,28 +2373,28 @@ async function initialiserCarte() {
 
 
     const temperatureLayer = L.tileLayer(
-    `https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/weather-map/temp_new/{z}/{x}/{y}.png",
     {
         opacity: 0.6
     }
 ).addTo(map);
 
     const pluieLayer = L.tileLayer(
-    `https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/weather-map/precipitation_new/{z}/{x}/{y}.png",
     {
         opacity: 0.6
     }
 );
 
 const nuagesLayer = L.tileLayer(
-    `https://tile.openweathermap.org/map/clouds_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/weather-map/clouds_new/{z}/{x}/{y}.png",
     {
         opacity: 0.6
     }
 );
 
 const ventLayer = L.tileLayer(
-    `https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/weather-map/wind_new/{z}/{x}/{y}.png",
     {
         opacity: 0.6
     }
@@ -2548,7 +2548,7 @@ L.tileLayer(
 
             const temperatureLayer =
                 L.tileLayer(
-                    `https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+                    "https://weatherscope-yl81.onrender.com/weather-map/temp_new/{z}/{x}/{y}.png",
                     {
                         opacity: 0.9
                     }
@@ -2557,7 +2557,7 @@ L.tileLayer(
 
             const precipitationLayer =
                 L.tileLayer(
-                    `https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+                    "https://weatherscope-yl81.onrender.com/weather-map/precipitation_new/{z}/{x}/{y}.png",
                     {
                         opacity: 0.95
                     }
@@ -2566,7 +2566,7 @@ L.tileLayer(
 
             const nuagesLayer =
                 L.tileLayer(
-                    `https://tile.openweathermap.org/map/clouds_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+                    "https://weatherscope-yl81.onrender.com/weather-map/clouds_new/{z}/{x}/{y}.png",
                     {
                         opacity: 0.8
                     }
@@ -2575,7 +2575,7 @@ L.tileLayer(
 
             const ventLayer =
                 L.tileLayer(
-                    `https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+                    "https://weatherscope-yl81.onrender.com/weather-map/wind_new/{z}/{x}/{y}.png",
                     {
                         opacity: 0.95
                     }
@@ -2584,7 +2584,7 @@ L.tileLayer(
 
             const pressionLayer =
                 L.tileLayer(
-                    `https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=${API_KEY}`,
+                    "https://weatherscope-yl81.onrender.com/weather-map/pressure_new/{z}/{x}/{y}.png",
                     {
                         opacity: 0.85
                     }
