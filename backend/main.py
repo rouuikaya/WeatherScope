@@ -145,7 +145,7 @@ def weather_map(layer: str, z: int, x: int, y: int):
         "temp_new",
         "precipitation_new",
         "clouds_new",
-        "wind_new"
+        "wind_new",
         "pressure_new"
     ]
 
