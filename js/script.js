@@ -1,9 +1,9 @@
 let dataForecast;
 const API_KEY="";
-const CARTO_API_KEY = "cb1_4w9q_5_28e433c8dc7f33b86e568346";
+const CARTO_API_KEY = "";
 const ville =
     localStorage.getItem("villeActuelle") || "Angers";
-const url = `http://127.0.0.1:8000/weather?city=${encodeURIComponent(ville)}`;
+const url = `https://weatherscope-yl81.onrender.com/weather?city=${encodeURIComponent(ville)}`;
 
 const temperatureElement =
     document.getElementById("temperature");
@@ -180,7 +180,7 @@ const grandesVilles = [
 // Récupérer les données météo d'une ville depuis l'API
 async function getWeather(city) {
     const response = await fetch(
-        `http://127.0.0.1:8000/weather?city=${encodeURIComponent(city)}`
+        `https://weatherscope-yl81.onrender.com/weather?city=${encodeURIComponent(city)}`
     );
 
     const data = await response.json();
@@ -440,7 +440,7 @@ afficherVilles();
 // Récupérer les prévisions météo d'une ville depuis l'API
 async function getForecast(city) {
     const response = await fetch(
-        `http://127.0.0.1:8000/forecast?city=${encodeURIComponent(city)}`
+        `https://weatherscope-yl81.onrender.com/forecast?city=${encodeURIComponent(city)}`
     );
 
     const data = await response.json();
@@ -1059,7 +1059,7 @@ console.log("Longitude :", longitude);
 
 // Récupérer la météo de la position
 const urlPosition =
-    `http://127.0.0.1:8000/weather-position?lat=${latitude}&lon=${longitude}`;
+    `https://weatherscope-yl81.onrender.com/weather-position?lat=${latitude}&lon=${longitude}`;
 
 fetch(urlPosition)
     .then(function(response) {
