@@ -1,6 +1,6 @@
 let dataForecast;
 const API_KEY="";
-const CARTO_API_KEY = "";
+
 const ville =
     localStorage.getItem("villeActuelle") || "Angers";
 const url = `https://weatherscope-yl81.onrender.com/weather?city=${encodeURIComponent(ville)}`;
@@ -336,7 +336,7 @@ function initialiserCarteAccueil(data) {
             );
 
         L.tileLayer(
-    `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/carto/{z}/{x}/{y}.png",
     {
         attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/">CARTO</a>',
@@ -2355,7 +2355,7 @@ async function initialiserCarte() {
     10
 );
     L.tileLayer(
-    `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/carto/{z}/{x}/{y}.png",
     {
         attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/">CARTO</a>',
@@ -2518,7 +2518,7 @@ if (carteMapElement) {
             // Fond CARTO
 
 L.tileLayer(
-    `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`,
+    "https://weatherscope-yl81.onrender.com/carto/{z}/{x}/{y}.png",
     {
         attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/">CARTO</a>',
