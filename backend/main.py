@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from fastapi import HTTPException
 load_dotenv()
+OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 CARTO_API_KEY = os.getenv("CARTO_API_KEY")
 app = FastAPI()
 
@@ -20,8 +21,7 @@ app.add_middleware(
 
 @app.get("/")
 def accueil():
-    cle = os.getenv("OPENWEATHER_API_KEY")
-
+    cle = OPENWEATHER_API_KEY
     if cle:
         return {"message": "La clé OpenWeather est bien chargée !"}
     else:
@@ -30,7 +30,7 @@ def accueil():
 
 @app.get("/weather")
 def meteo(city: str):
-    cle = os.getenv("OPENWEATHER_API_KEY")
+    cle = OPENWEATHER_API_KEY
 
     url = "https://api.openweathermap.org/data/2.5/weather"
 
@@ -79,7 +79,7 @@ def meteo(city: str):
 
 @app.get("/forecast")
 def previsions(city: str):
-    cle = os.getenv("OPENWEATHER_API_KEY")
+    cle = OPENWEATHER_API_KEY
 
     url = "https://api.openweathermap.org/data/2.5/forecast"
 
@@ -97,7 +97,7 @@ def previsions(city: str):
 
 @app.get("/weather-position")
 def meteo_position(lat: float, lon: float):
-    cle = os.getenv("OPENWEATHER_API_KEY")
+    cle = OPENWEATHER_API_KEY
 
     url = "https://api.openweathermap.org/data/2.5/weather"
 
@@ -130,6 +130,43 @@ def carto_tiles(z: int, x: int, y: int):
 
     if reponse.status_code != 200:
         raise HTTPException(status_code=reponse.status_code, detail="Erreur CARTO")
+
+    return Response(
+        content=reponse.content,
+        media_type="image/png"
+    )
+
+
+
+@app.get("/weather-map/{layer}/{z}/{x}/{y}.png")
+def weather_map(layer: str, z: int, x: int, y: int):
+
+    couches_autorisees = [
+        "temp_new",
+        "precipitation_new",
+        "clouds_new",
+        "wind_new"
+    ]
+
+    if layer not in couches_autorisees:
+        raise HTTPException(
+            status_code=400,
+            detail="Couche météo invalide"
+        )
+
+    url = f"https://tile.openweathermap.org/map/{layer}/{z}/{x}/{y}.png"
+
+    reponse = requests.get(
+        url,
+        params={"appid": OPENWEATHER_API_KEY},
+        timeout=15
+    )
+
+    if reponse.status_code != 200:
+        raise HTTPException(
+            status_code=reponse.status_code,
+            detail="Erreur OpenWeather"
+        )
 
     return Response(
         content=reponse.content,
