@@ -146,6 +146,7 @@ def weather_map(layer: str, z: int, x: int, y: int):
         "precipitation_new",
         "clouds_new",
         "wind_new"
+        "pressure_new"
     ]
 
     if layer not in couches_autorisees:
