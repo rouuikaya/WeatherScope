@@ -3,8 +3,10 @@ from dotenv import load_dotenv
 import os
 import requests
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from fastapi import HTTPException
 load_dotenv()
-
+CARTO_API_KEY = os.getenv("CARTO_API_KEY")
 app = FastAPI()
 
 app.add_middleware(
@@ -111,3 +113,25 @@ def meteo_position(lat: float, lon: float):
     donnees = reponse.json()
 
     return donnees
+
+@app.get("/carto/{z}/{x}/{y}.png")
+def carto_tiles(z: int, x: int, y: int):
+
+    if not CARTO_API_KEY:
+        raise HTTPException(status_code=500, detail="Clé CARTO manquante")
+
+    url = f"https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+
+    reponse = requests.get(
+        url,
+        params={"key": CARTO_API_KEY},
+        timeout=15
+    )
+
+    if reponse.status_code != 200:
+        raise HTTPException(status_code=reponse.status_code, detail="Erreur CARTO")
+
+    return Response(
+        content=reponse.content,
+        media_type="image/png"
+    )
